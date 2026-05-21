@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MyWebApp — A modern ASP.NET Core web application with authentication and powerful features." />
+    <title>@ViewData["Title"] - MyWebApp</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MyWebApp.styles.css" asp-append-version="true" />
+    <style>
+        :root {
+            --nav-bg: rgba(15, 15, 30, 0.7);
+            --nav-border: rgba(255, 255, 255, 0.1);
+            --accent-primary: #7c3aed;
+            --accent-secondary: #06b6d4;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body, h1, h2, h3, h4, h5, h6 { 
+            font-family: 'Times New Roman', 'Kantumruy Pro', 'Khmer OS Battambang', Times, serif; 
+            margin: 0; 
+            padding: 0;
+            background-color: #050510;
+            color: var(--text-main);
+        }
+
+        /* ===== PREMIUM FULL-WIDTH NAVBAR ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .navbar-floating {
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid var(--nav-border);
+            padding: 0.75rem 2rem;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.scrolled .navbar-floating {
+            padding: 0.5rem 2rem;
+            background: rgba(10, 10, 25, 0.98);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .navbar-brand-custom {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links-container {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-left: 2rem; /* Added margin to push away from brand */
+            flex-grow: 1; /* Allow container to grow but keep items left */
+        }
+
+        .cta-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.3rem 0.6rem;
+            border-radius: 50px;
+            border: 1px solid var(--nav-border);
+        }
+
+        .lang-btn {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50px;
+            transition: all 0.2s;
+        }
+
+        .lang-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .lang-btn.active {
+            color: white;
+            background: var(--accent-primary);
+        }
+
+        .nav-link-custom {
+            color: var(--text-muted) !important;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.6rem 1.2rem !important;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--text-main) !important;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-link-custom.active {
+            color: var(--text-main) !important;
+            background: rgba(124, 58, 237, 0.15);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white !important;
+            font-weight: 600;
+            padding: 0.6rem 1.5rem !important;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+            filter: brightness(1.1);
+        }
+
+        /* Mobile Menu Toggler */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Push content below fixed navbar */
+        .page-body {
+            padding-top: 80px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-dark {
+            background: #06060f;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: #475569;
+            font-size: 0.85rem;
+            padding: 3rem 1.5rem;
+            margin-top: 5rem;
+        }
+
+        .footer-dark a { color: #64748b; text-decoration: none; transition: color 0.2s; }
+        .footer-dark a:hover { color: #a78bfa; }
+
+        @@media (max-width: 768px) {
+            .navbar-floating { width: 95%; padding: 0.5rem 1rem; }
+            .nav-links-container { display: none; } /* Simplified for demo */
+            .mobile-toggle { display: block; }
+        }
+    </style>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    @{
+        var currentCulture = Context.Request.Query["culture"].ToString();
+        var isKhmer = currentCulture == "km";
+    }
+    <header id="mainHeader">
+        <nav class="navbar-floating">
+            <a class="navbar-brand-custom" asp-area="" asp-controller="Home" asp-action="Index">
+                <span style="font-size: 1.5rem;">⬡</span> MyWebApp
+            </a>
+
+            <div class="nav-links-container">
+                <a class="nav-link-custom" asp-area="" asp-controller="Home" asp-action="Index" id="nav-home">
+                    @(isKhmer ? "ទំព័រដើម" : "Home")
+                </a>
+                <a class="nav-link-custom" asp-area="" asp-controller="Home" asp-action="Privacy" id="nav-privacy">
+                    @(isKhmer ? "ឯកជនភាព" : "Privacy")
+                </a>
+            </div>
+
+            <div class="cta-container">
+                <div class="lang-switcher">
+                    <a href="?culture=en" class="lang-btn @(!isKhmer ? "active" : "")">EN</a>
+                    <a href="?culture=km" class="lang-btn @(isKhmer ? "active" : "")">KH</a>
+                </div>
+                <a class="nav-link-custom nav-cta" asp-area="" asp-page="/Login" id="nav-login">
+                    @(isKhmer ? "ចូលប្រើ →" : "Sign In →")
+                </a>
+            </div>
+
+            <button class="mobile-toggle">
+                ☰
+            </button>
+        </nav>
+    </header>
+
+    <div class="page-body">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer-white">
+        <div>
+            &copy; 2026 <strong style="color:#a78bfa;">MyWebApp</strong> — @(isKhmer ? "បង្កើតឡើងដោយ ❤️ ជាមួយ ASP.NET Core" : "Built with ❤️ using ASP.NET Core") &nbsp;|&nbsp;
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">@(isKhmer ? "គោលការណ៍ឯកជនភាព" : "Privacy Policy")</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) { 
+                header.classList.add('scrolled'); 
+            } else { 
+                header.classList.remove('scrolled'); 
+            }
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

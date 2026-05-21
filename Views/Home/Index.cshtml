@@ -1,0 +1,648 @@
+@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentCulture = Context.Request.Query["culture"].ToString();
+    var isKhmer = currentCulture == "km";
+}
+
+@section Styles {
+<style>
+    /* ===== RESET FOR HOME PAGE ===== */
+    body.home-page {
+        background: #0a0a1a;
+        color: #e2e8f0;
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+    }
+
+    /* ===== PARTICLES CANVAS ===== */
+    #particles-canvas {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero-section {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url('/images/hero_background.png') center/cover no-repeat;
+        filter: brightness(0.35) saturate(1.4);
+        transform: scale(1.05);
+        animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+
+    @@keyframes slowZoom {
+        from { transform: scale(1.05); }
+        to   { transform: scale(1.12); }
+    }
+
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg,
+            rgba(99, 33, 250, 0.45) 0%,
+            rgba(15, 10, 40, 0.7) 50%,
+            rgba(6, 182, 212, 0.3) 100%);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 2rem 1.5rem;
+        max-width: 900px;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(99, 33, 250, 0.25);
+        border: 1px solid rgba(139, 92, 246, 0.5);
+        color: #a78bfa;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.4rem 1.1rem;
+        border-radius: 50px;
+        margin-bottom: 1.8rem;
+        backdrop-filter: blur(10px);
+        animation: fadeInDown 0.8s ease both;
+    }
+
+    .hero-badge .dot {
+        width: 7px; height: 7px;
+        border-radius: 50%;
+        background: #a78bfa;
+        animation: pulse 1.5s infinite;
+    }
+
+    @@keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero-title {
+        font-size: clamp(2.6rem, 7vw, 5.2rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.5rem;
+        animation: fadeInUp 0.9s ease 0.2s both;
+    }
+
+    .hero-title .gradient-text {
+        background: linear-gradient(135deg, #a78bfa 0%, #06b6d4 60%, #818cf8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-subtitle {
+        font-size: clamp(1rem, 2.5vw, 1.25rem);
+        color: #94a3b8;
+        max-width: 600px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.7;
+        animation: fadeInUp 0.9s ease 0.4s both;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeInUp 0.9s ease 0.6s both;
+    }
+
+    .btn-glow {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.85rem 2.2rem;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .btn-primary-glow {
+        background: linear-gradient(135deg, #7c3aed, #06b6d4);
+        color: #fff;
+        border: none;
+        box-shadow: 0 0 30px rgba(124, 58, 237, 0.5), 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .btn-primary-glow::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #9c5aff, #22d3ee);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .btn-primary-glow:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 50px rgba(124, 58, 237, 0.7), 0 8px 30px rgba(0,0,0,0.5);
+        color: #fff;
+    }
+
+    .btn-primary-glow:hover::before { opacity: 1; }
+    .btn-primary-glow span { position: relative; z-index: 1; }
+
+    .btn-outline-glow {
+        background: rgba(255,255,255,0.04);
+        color: #e2e8f0;
+        border: 1px solid rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    .btn-outline-glow:hover {
+        background: rgba(255,255,255,0.1);
+        border-color: rgba(167, 139, 250, 0.6);
+        color: #fff;
+        transform: translateY(-3px);
+    }
+
+    .hero-scroll {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        animation: bounce 2s infinite;
+        color: #64748b;
+        font-size: 0.8rem;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .hero-scroll svg { display: block; margin: 0.4rem auto 0; }
+
+    @@keyframes bounce {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+        position: relative;
+        z-index: 1;
+        background: rgba(15, 10, 40, 0.85);
+        border-top: 1px solid rgba(124, 58, 237, 0.3);
+        border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+        backdrop-filter: blur(20px);
+        padding: 2.5rem 1.5rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 2rem;
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .stat-item { }
+
+    .stat-number {
+        font-size: 2.4rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #a78bfa, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin-top: 0.4rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    /* ===== FEATURES SECTION ===== */
+    .features-section {
+        position: relative;
+        z-index: 1;
+        padding: 6rem 1.5rem;
+        background: linear-gradient(180deg, #0a0a1a 0%, #0f0a2a 50%, #0a0a1a 100%);
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .section-tag {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #a78bfa;
+        margin-bottom: 1rem;
+    }
+
+    .section-title {
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        font-weight: 800;
+        color: #f1f5f9;
+        margin-bottom: 1rem;
+    }
+
+    .section-desc {
+        font-size: 1.05rem;
+        color: #64748b;
+        max-width: 500px;
+        margin: 0 auto;
+        line-height: 1.7;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .feature-card {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 20px;
+        padding: 2rem;
+        transition: all 0.35s ease;
+        position: relative;
+        overflow: hidden;
+        cursor: default;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(6, 182, 212, 0.04));
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        border-radius: inherit;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(124, 58, 237, 0.4);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(124, 58, 237, 0.1);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon-wrap {
+        width: 56px; height: 56px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        margin-bottom: 1.4rem;
+        position: relative;
+    }
+
+    .icon-purple { background: rgba(124, 58, 237, 0.2); }
+    .icon-cyan   { background: rgba(6, 182, 212, 0.2); }
+    .icon-pink   { background: rgba(236, 72, 153, 0.2); }
+    .icon-green  { background: rgba(16, 185, 129, 0.2); }
+    .icon-orange { background: rgba(245, 158, 11, 0.2); }
+    .icon-blue   { background: rgba(59, 130, 246, 0.2); }
+
+    .feature-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #f1f5f9;
+        margin-bottom: 0.6rem;
+    }
+
+    .feature-desc {
+        font-size: 0.9rem;
+        color: #64748b;
+        line-height: 1.65;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+        position: relative;
+        z-index: 1;
+        padding: 6rem 1.5rem;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .cta-glow {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px; height: 400px;
+        background: radial-gradient(ellipse, rgba(124, 58, 237, 0.25) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .cta-card {
+        position: relative;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(124, 58, 237, 0.3);
+        border-radius: 28px;
+        padding: 4rem 2rem;
+        max-width: 700px;
+        margin: 0 auto;
+        backdrop-filter: blur(20px);
+    }
+
+    .cta-title {
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 800;
+        color: #f1f5f9;
+        margin-bottom: 1rem;
+    }
+
+    .cta-desc {
+        color: #64748b;
+        font-size: 1.05rem;
+        margin-bottom: 2.5rem;
+        line-height: 1.7;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @@keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    @@keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+</style>
+}
+
+<!-- Body class for page-specific styling -->
+<script>document.body.classList.add('home-page');</script>
+
+<!-- Particle Canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ===== HERO ===== -->
+<section class="hero-section" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            @(isKhmer ? "កម្មវិធីគេហទំព័រ ASP.NET Core" : "ASP.NET Core Web Application")
+        </div>
+
+        <h1 class="hero-title">
+            @(isKhmer ? "បង្កើតអ្វីដែល" : "Build Something")<br />
+            <span class="gradient-text">@(isKhmer ? "អស្ចារ្យបំផុត" : "Extraordinary")</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            @(isKhmer ? "វេទិកាគេហទំព័រទំនើប សុវត្ថិភាព និងលឿនបំផុតដែលបង្កើតឡើងជាមួយ ASP.NET Core។ ស្ថាបត្យកម្មស្អាត និងបទពិសោធន៍ដ៏ប្រណិត។" : "A modern, secure, and blazing-fast web platform built with ASP.NET Core. Authenticated access, clean architecture, and an elegant experience.")
+        </p>
+
+        <div class="hero-actions">
+            <a asp-page="/Login" class="btn-glow btn-primary-glow" id="btn-get-started">
+                <span>🚀 @(isKhmer ? "ចាប់ផ្តើមឥឡូវនេះ" : "Get Started")</span>
+            </a>
+            <a asp-controller="Home" asp-action="Privacy" class="btn-glow btn-outline-glow" id="btn-learn-more">
+                @(isKhmer ? "ស្វែងយល់បន្ថែម" : "Learn More")
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-scroll" onclick="document.getElementById('stats-section').scrollIntoView({behavior:'smooth'})">
+        Scroll down
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+    </div>
+</section>
+
+<!-- ===== STATS BAR ===== -->
+<section class="stats-bar" id="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item reveal reveal-delay-1">
+            <div class="stat-number" data-target="99">0</div>
+            <div class="stat-label">@(isKhmer ? "ដំណើរការល្អ %" : "Uptime %")</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+            <div class="stat-number" data-target="256">0</div>
+            <div class="stat-label">@(isKhmer ? "អ្នកប្រើប្រាស់" : "Users Registered")</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+            <div class="stat-number" data-target="12">0</div>
+            <div class="stat-label">@(isKhmer ? "ម៉ូឌុល" : "Modules")</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-4">
+            <div class="stat-number" data-target="100">0</div>
+            <div class="stat-label">@(isKhmer ? "ពិន្ទុសន្តិសុខ" : "Secure Score")</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features-section" id="features-section">
+    <div class="section-header reveal">
+        <div class="section-tag">✦ @(isKhmer ? "អ្វីដែលយើងផ្តល់ជូន" : "What We Offer")</div>
+        <h2 class="section-title">@(isKhmer ? "ពោពេញទៅដោយមុខងារខ្លាំងៗ" : "Packed with Powerful Features")</h2>
+        <p class="section-desc">@(isKhmer ? "អ្វីៗគ្រប់យ៉ាងដែលអ្នកត្រូវការដើម្បីបង្កើត គ្រប់គ្រង និងពង្រីកកម្មវិធីរបស់អ្នកដោយទំនុកចិត្ត។" : "Everything you need to build, manage, and scale your web application with confidence.")</p>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon-wrap icon-purple">🔐</div>
+            <div class="feature-title">Secure Authentication</div>
+            <p class="feature-desc">Full login & registration system with hashed passwords, session management, and role-based access control.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon-wrap icon-cyan">⚡</div>
+            <div class="feature-title">Blazing Performance</div>
+            <p class="feature-desc">Built on ASP.NET Core — one of the fastest web frameworks in the world with minimal overhead.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+            <div class="feature-icon-wrap icon-pink">🗄️</div>
+            <div class="feature-title">MySQL Integration</div>
+            <p class="feature-desc">Entity Framework Core connects seamlessly to MySQL for reliable, scalable data persistence.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-4">
+            <div class="feature-icon-wrap icon-green">📊</div>
+            <div class="feature-title">Dashboard & Analytics</div>
+            <p class="feature-desc">Gain insights with a modern user dashboard that keeps you in control of your data and activity.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-5">
+            <div class="feature-icon-wrap icon-orange">🎨</div>
+            <div class="feature-title">Modern UI Design</div>
+            <p class="feature-desc">Clean, responsive, and beautiful interfaces designed to impress users across all screen sizes.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-6">
+            <div class="feature-icon-wrap icon-blue">🔧</div>
+            <div class="feature-title">Easy Customization</div>
+            <p class="feature-desc">Modular Razor Pages and MVC architecture make it simple to extend and maintain your project.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="cta-section">
+    <div class="cta-glow"></div>
+    <div class="cta-card reveal">
+        <div class="section-tag">✦ @(isKhmer ? "ត្រៀមខ្លួនហើយឬនៅ?" : "Ready to dive in?")</div>
+        <h2 class="cta-title">@(isKhmer ? "ចាប់ផ្តើមដំណើររបស់អ្នកថ្ងៃនេះ" : "Start Your Journey Today")</h2>
+        <p class="cta-desc">@(isKhmer ? "ចូលរួមជាមួយយើង និងបទពិសោធន៍ថាមពលនៃការអភិវឌ្ឍន៍គេហទំព័រទំនើប។ បង្កើតគណនីរបស់អ្នកឥឡូវនេះ។" : "Join our platform and experience the power of modern web development. Create your account and unlock all features instantly.")</p>
+        <div class="hero-actions">
+            <a asp-page="/Register" class="btn-glow btn-primary-glow" id="btn-register-cta">
+                <span>✨ @(isKhmer ? "បង្កើតគណនីឥតគិតថ្លៃ" : "Create Free Account")</span>
+            </a>
+            <a asp-page="/Login" class="btn-glow btn-outline-glow" id="btn-login-cta">
+                @(isKhmer ? "ចូលប្រើ" : "Sign In")
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+    // ===== PARTICLES =====
+    (function () {
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.r = Math.random() * 1.5 + 0.3;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.alpha = Math.random() * 0.5 + 0.1;
+                const hue = Math.random() > 0.5 ? '250' : '190';
+                this.color = `hsla(${hue}, 80%, 70%, ${this.alpha})`;
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            resize();
+            particles = Array.from({ length: 120 }, () => new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            // Draw connecting lines
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(139,92,246,${0.12 * (1 - dist / 100)})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => { resize(); });
+        init();
+        animate();
+    })();
+
+    // ===== SCROLL REVEAL =====
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ===== COUNT-UP ANIMATION =====
+    function animateCount(el) {
+        const target = parseInt(el.dataset.target);
+        const duration = 1800;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) { el.textContent = target + (target === 99 || target === 100 ? '%' : '+'); clearInterval(timer); }
+            else { el.textContent = Math.floor(current) + (target === 99 || target === 100 ? '%' : '+'); }
+        }, 16);
+    }
+
+    const statObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                animateCount(e.target);
+                statObs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-number').forEach(el => statObs.observe(el));
+</script>
+}

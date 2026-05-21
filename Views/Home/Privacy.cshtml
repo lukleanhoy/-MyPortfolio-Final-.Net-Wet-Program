@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Privacy Policy";
+    var currentCulture = Context.Request.Query["culture"].ToString();
+    var isKhmer = currentCulture == "km";
+}
+
+<div class="container mt-5">
+    @if (isKhmer)
+    {
+        <h1 class="mb-4">គោលការណ៍ឯកជនភាព</h1>
+        
+        <div class="content-khmer" style="line-height: 1.8;">
+            <p><strong>ជូនចំពោះអ្នកប្រើប្រាស់</strong> <br> សេចក្តីផ្តើម</p>
+            <p>គោលការណ៍ឯកជនភាពនេះ (“គោលការណ៍ឯកជនភាព”) គ្រប់គ្រងលើការប្រមូលទិន្នន័យដែលក្រុមហ៊ុន BlockSite LP (“ក្រុមហ៊ុន”, “យើង”) ប្រើប្រាស់នៅពេលដែលអ្នកប្រើកម្មវិធីបន្ថែមលើកម្មវិធីរុករក (browser) របស់យើង (“ផលិតផល BlockSite”)។</p>
+            
+            <p>គោលការណ៍ឯកជនភាពនេះត្រូវបានផ្តល់ជូនដើម្បីបង្ហាញពីរបៀប និងមូលហេតុដែលយើងប្រមូល ចែករំលែក និងប្រើប្រាស់ព័ត៌មានរបស់អ្នក។ ឯកជនភាពរបស់អ្នកប្រើប្រាស់របស់យើងគឺសំខាន់សម្រាប់យើង។ យើងលើកទឹកចិត្តឱ្យអ្នកអានគោលការណ៍ឯកជនភាពដោយប្រុងប្រយ័ត្នមុនពេលប្រើប្រាស់ផលិតផល BlockSite របស់យើង។</p>
+
+            <h3 class="mt-4">តើព័ត៌មានអ្វីខ្លះដែលយើងប្រមូល?</h3>
+            <p>ព័ត៌មានដែលយើងប្រមូលរួមមាន៖ <br>
+            (i) ព័ត៌មានដែលមិនអាចសម្គាល់អត្តសញ្ញាណបាន (Non-Personal Information) ដូចជាប្រភេទកម្មវិធីរុករក ប្រព័ន្ធប្រតិបត្តិការ និងពេលវេលា។ <br>
+            (ii) ព័ត៌មានដែលអាចសម្គាល់អត្តសញ្ញាណបាន (Personal Information) ដូចជាអាសយដ្ឋាន IP ដែលត្រូវបានការពារ (hashed) ដើម្បីកុំឱ្យគេតាមដានដល់បុគ្គលម្នាក់ៗបាន។</p>
+
+            <h3 class="mt-4">តើទិន្នន័យត្រូវបានប្រើប្រាស់យ៉ាងដូចម្តេច?</h3>
+            <p>យើងប្រើប្រាស់ទិន្នន័យដើម្បីអនុញ្ញាតឱ្យអ្នកប្រើប្រាស់ និងទទួលបានអត្ថប្រយោជន៍ពីមុខងារដែលផ្តល់ដោយផលិតផល BlockSite។ ផលិតផល BlockSite ជួយរារាំងការចូលទៅកាន់គេហទំព័រមួយចំនួនដោយផ្អែកលើចំណូលចិត្តរបស់អ្នក ដើម្បីធានាបាននូវបទពិសោធន៍រុករកដោយសុវត្ថិភាព និងវិជ្ជមាន។</p>
+
+            <h3 class="mt-4">ការឈប់ប្រមូលទិន្នន័យ</h3>
+            <p>អ្នកអាចបញ្ឈប់ការប្រមូលទិន្នន័យបាន ដោយគ្រាន់តែលុបកម្មវិធី BlockSite ចេញពីកម្មវិធីរុករករបស់អ្នក។ នៅពេលដែលកម្មវិធីត្រូវបានលុប ការប្រមូល និងដំណើរការទិន្នន័យនឹងឈប់ទាំងស្រុង។</p>
+        </div>
+    }
+    else
+    {
+        <h1 class="mb-4">@ViewData["Title"]</h1>
+
+        <div class="content-english">
+            <p>Dear User, <br> Introduction</p>
+            <p>This privacy policy (“Privacy Policy”) governs the data collection practices BlockSite LP (“Company”, “us”, “we” and “our”) uses when you use our BlockSite browser add-on extension (“BlockSite Product”).</p>
+            
+            <p>This Privacy Policy is provided to make important disclosures on how and why we collect, share and use your information. Our users’ privacy is important to us. We encourage you to read the Privacy Policy carefully prior to using our BlockSite Product and use it to make informed decisions.</p>
+
+            <h3 class="mt-4">What Information Do We Collect?</h3>
+            <p>The information we collect when you use the BlockSite Product (“Product Data”) includes <br>
+            (i) non-identifiable information, which may be made available or gathered via a user’s use of the BlockSite Product (“Non-Personal Information“); and (ii) individually identifiable information, namely information that identifies an individual or may with reasonable effort be used to identify an individual (“Personal Information”).</p>
+
+            <h3 class="mt-4">How is the Product Data Used?</h3>
+            <p>We use the Product Data to allow you to make use of and benefit from the features offered by the BlockSite Product. The BlockSite Product helps block access to certain sites based on your preference to ensure a safe and positive browsing experience (the “Service”).</p>
+
+            <h3 class="mt-4">Stopping the collection of Product Data</h3>
+            <p>You may stop the collection of Product Data by uninstalling the BlockSite Product from your browser. When the BlockSite Product is uninstalled, the collection and processing of Product Data will stop completely.</p>
+        </div>
+    }
+</div>

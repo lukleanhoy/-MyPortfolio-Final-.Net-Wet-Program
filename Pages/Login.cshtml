@@ -1,0 +1,406 @@
+@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model MyApp.Namespace.Pages.LoginModel
+@{
+    Layout = null; // Disable default layout to use a full page design
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Travelista Tours</title>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playball&display=swap" rel="stylesheet">
+    
+    <!-- Site CSS (Includes your background styles for .login-body) -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    
+    <style>
+        .split-container {
+            display: flex;
+            width: 1000px;
+            height: 600px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: fadeIn 0.8s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .split-left {
+            flex: 1;
+            background: url('/images/my_bg.jpg') no-repeat center center;
+            background-size: cover;
+            position: relative;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 60px;
+            text-align: center;
+        }
+        
+        .split-left::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.15); /* Slight darkening for text readability */
+        }
+
+        .split-left-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .split-left h2 {
+            font-size: 46px;
+            margin-bottom: 15px;
+            font-family: 'Playball', cursive;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+        
+        .split-left p {
+            font-size: 13px;
+            max-width: 75%;
+            margin: 0 auto;
+            line-height: 1.5;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+
+        .split-right {
+            flex: 1;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #fff;
+            position: relative;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-header h1 {
+            color: #0093E9;
+            font-weight: 700;
+            font-size: 40px;
+            margin: 0 0 5px 0;
+        }
+
+        .login-header p {
+            color: #888;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 14px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 13px 15px 13px 45px;
+            border: 1px solid #0093E9;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+        }
+        
+        .input-field::placeholder {
+            color: #aaa;
+        }
+
+        .input-field:focus {
+            box-shadow: 0 0 0 3px rgba(0, 147, 233, 0.2);
+        }
+        
+        .input-label {
+            position: absolute;
+            top: -9px;
+            left: 15px;
+            background: white;
+            padding: 0 5px;
+            font-size: 11px;
+            color: #0093E9;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 25px;
+        }
+        
+        .forgot-password a {
+            color: #888;
+            font-size: 12px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .forgot-password a:hover {
+            color: #0093E9;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #0093E9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 4px 10px rgba(0, 147, 233, 0.3);
+        }
+
+        .login-btn:hover {
+            background: #007bb5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 147, 233, 0.4);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: #bbb;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #eee;
+        }
+
+        .divider::before { margin-right: 15px; }
+        .divider::after { margin-left: 15px; }
+
+        .social-login {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .social-btn i {
+            font-size: 18px;
+        }
+
+        .register-link {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .register-link a {
+            color: #333;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Decorative plane element */
+        .plane-icon {
+            position: absolute;
+            top: 40px;
+            right: 50px;
+            color: #0093E9;
+            font-size: 20px;
+            transform: rotate(45deg);
+            opacity: 0.8;
+        }
+        
+        /* City skyline decoration at bottom */
+        .skyline {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            /* Simple SVG skyline shape */
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" preserveAspectRatio="none"><path d="M0,100 L0,80 L20,80 L20,60 L40,60 L40,40 L60,40 L60,60 L80,60 L80,80 L100,80 L100,70 L120,70 L120,80 L140,80 L140,60 L160,60 L160,50 L180,50 L180,70 L200,70 L200,80 L220,80 L220,50 L240,50 L240,40 L260,40 L260,30 L280,30 L280,50 L300,50 L300,70 L320,70 L320,60 L340,60 L340,50 L360,50 L360,80 L380,80 L380,70 L400,70 L400,60 L420,60 L420,80 L440,80 L440,70 L460,70 L460,80 L480,80 L480,100 Z" fill="%230093E9" opacity="0.8"/></svg>') no-repeat bottom center;
+            background-size: cover;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        
+        /* Decorative circle for background */
+        .bg-circle-1 {
+            position: absolute;
+            top: 50px;
+            left: 15%;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .bg-circle-2 {
+            position: absolute;
+            bottom: 50px;
+            right: 15%;
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            z-index: 1;
+            opacity: 0.8;
+        }
+        
+        /* Alert styles */
+        .alert {
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            text-align: center;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body class="login-body">
+    
+    <!-- Background decorations mimicking the image -->
+    <div class="bg-circle-1"></div>
+    <div class="bg-circle-2"></div>
+
+    <div class="split-container">
+        <!-- Left Side: Image & Branding -->
+        <div class="split-left">
+            <div class="split-left-content">
+                <h2>Welcome to My Web</h2>
+                <p>I Like Study Computer Programming</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="split-right">
+            <i class="fa-solid fa-plane plane-icon"></i>
+            
+            <div class="login-header">
+                <h1>Welcome</h1>
+                <p>Login with Email</p>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    <i class="fa-solid fa-circle-check"></i> @TempData["SuccessMessage"]
+                </div>
+            }
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger">
+                    <i class="fa-solid fa-circle-exclamation"></i> @Model.ErrorMessage
+                </div>
+            }
+
+            <form method="post">
+                <div class="input-group">
+                    <label class="input-label" asp-for="Email">Email Id</label>
+                    <i class="fa-regular fa-envelope"></i>
+                    <input asp-for="Email" type="email" class="input-field" placeholder="thisisux@mail.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" asp-for="Password">Password</label>
+                    <i class="fa-solid fa-lock"></i>
+                    <input asp-for="Password" type="password" class="input-field" placeholder="••••••••••••" required>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="#">Forgot your password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">LOGIN</button>
+            </form>
+
+            <div class="divider">OR</div>
+
+            <div class="social-login">
+                <button class="social-btn" type="button">
+                    <img src="https://img.icons8.com/color/24/000000/google-logo.png" alt="Google"/>
+                </button>
+                <button class="social-btn" type="button">
+                    <i class="fa-brands fa-facebook" style="color: #1877f2;"></i>
+                </button>
+                <button class="social-btn" type="button">
+                    <i class="fa-brands fa-apple" style="color: #000;"></i>
+                </button>
+            </div>
+
+            <div class="register-link">
+                Don't have account? <a href="/Register">Register Now</a>
+            </div>
+            
+            <div class="skyline"></div>
+        </div>
+    </div>
+</body>
+</html>

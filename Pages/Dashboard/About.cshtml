@@ -1,0 +1,56 @@
+@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model MyApp.Namespace.Pages.Dashboard.AboutModel
+@{
+    Layout = "/Pages/Dashboard/_DashboardLayout.cshtml";
+    ViewData["Title"] = "About Me";
+    ViewData["ActivePage"] = "About";
+}
+<style>
+    .about-card { background: white; border-radius: 16px; padding: 35px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    .about-header { display: flex; align-items: center; gap: 25px; margin-bottom: 25px; }
+    .avatar-large {
+        width: 90px; height: 90px; border-radius: 50%;
+        background: linear-gradient(135deg, #0093E9, #80D0C7);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 36px; color: white; flex-shrink: 0;
+    }
+    .about-header h2 { font-size: 22px; font-weight: 700; color: #333; }
+    .about-header p { font-size: 13px; color: #0093E9; font-weight: 500; }
+    .about-body p { font-size: 14px; color: #555; line-height: 1.8; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .skill-tag {
+        background: #e3f0ff; color: #0093E9; padding: 8px 15px;
+        border-radius: 20px; font-size: 12px; font-weight: 600; text-align: center;
+    }
+    .section-title { font-size: 16px; font-weight: 700; color: #333; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid #0093E9; }
+</style>
+
+<div class="about-card">
+    <div class="about-header">
+        <div class="avatar-large"><i class="fa-solid fa-user"></i></div>
+        <div>
+            <h2>@User.Identity?.Name</h2>
+            <p>@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value · .NET Developer</p>
+        </div>
+    </div>
+    <div class="about-body">
+        <p class="section-title">Bio</p>
+        <p>Hi! I am <strong>@User.Identity?.Name</strong>, a passionate student learning web development with ASP.NET Core. I enjoy building applications with C#, Razor Pages, and MySQL. I love solving problems and creating beautiful web experiences.</p>
+    </div>
+</div>
+
+<div class="about-card">
+    <p class="section-title"><i class="fa-solid fa-code"></i> Skills & Technologies</p>
+    <div class="skills-grid">
+        <div class="skill-tag">ASP.NET Core</div>
+        <div class="skill-tag">C#</div>
+        <div class="skill-tag">Razor Pages</div>
+        <div class="skill-tag">MySQL</div>
+        <div class="skill-tag">HTML & CSS</div>
+        <div class="skill-tag">JavaScript</div>
+        <div class="skill-tag">Entity Framework</div>
+        <div class="skill-tag">XAMPP</div>
+        <div class="skill-tag">Git</div>
+    </div>
+</div>
